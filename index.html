@@ -210,7 +210,7 @@ function startHack() {
   }, 2000);
 let load = 0;
 let bar = document.getElementById("loading");
-<audio id="hackSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
 let interval = setInterval(() => {
   if(load >= 100){
     clearInterval(interval);
@@ -220,18 +220,8 @@ let interval = setInterval(() => {
   }
 }, 50);
   typeCommands();
-}let load = 0;
-let bar = document.getElementById("loading");
 
-let interval = setInterval(() => {
-  if(load >= 100){
-    clearInterval(interval);
-  } else {
-    load++;
-    bar.style.width = load + "%";
-  }
-}, 50);
 </script>
-
+<audio id="hackSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
 </body>
 </html>
