@@ -208,7 +208,17 @@ function startHack() {
   setTimeout(() => {
     alert("⚠️ YOU ARE BEING TRACKED BY CIA");
   }, 2000);
+let load = 0;
+let bar = document.getElementById("loading");
 
+let interval = setInterval(() => {
+  if(load >= 100){
+    clearInterval(interval);
+  } else {
+    load++;
+    bar.style.width = load + "%";
+  }
+}, 50);
   typeCommands();
 }let load = 0;
 let bar = document.getElementById("loading");
