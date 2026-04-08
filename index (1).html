@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Breach</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/7/7b/Seal_of_the_Central_Intelligence_Agency.svg') no-repeat center center fixed;
+      background-size: cover;
+      color: #00ff00;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    #text {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      white-space: pre-line;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    button {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    #userInput {
+      position: absolute;
+      bottom: 10px;
+      left: 20px;
+      width: 80%;
+      padding: 10px;
+      background: black;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div id="text"></div>
+
+<button onclick="startHack()">INITIATE ACCESS</button>
+
+<input id="userInput" placeholder="Type command...">
+
+<script>
+// MATRIX EFFECT
+let canvas = document.getElementById("matrix");
+let ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+let letters = "01";
+letters = letters.split("");
+
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+
+let drops = [];
+for(let i = 0; i < columns; i++) drops[i] = 1;
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#0F0";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i = 0; i < drops.length; i++) {
+    let text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if(drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+setInterval(draw, 33);
+
+// AUTO TYPE
+async function typeLine(output, text) {
+  for (let i = 0; i < text.length; i++) {
+    output.innerText += text[i];
+    await new Promise(r => setTimeout(r, 15));
+  }
+  output.innerText += "\n";
+}
+
+// MAIN HACK
+async function startHack() {
+  let output = document.getElementById("text");
+  output.innerText = "";
+
+  let lines = [
+    "Connecting to CIA secure server...",
+    "Initializing breach...",
+    "Bypassing firewall...",
+    "Decrypting data...",
+    "Tracking user...",
+    "Accessing private database..."
+  ];
+
+  for (let line of lines) {
+    await typeLine(output, line);
+  }
+
+  let res = await fetch("https://ipapi.co/json/");
+  let data = await res.json();
+
+  await typeLine(output, "=== TARGET ACQUIRED ===");
+  await typeLine(output, "IP: " + data.ip);
+  await typeLine(output, "City: " + data.city);
+  await typeLine(output, "Country: " + data.country_name);
+  await typeLine(output, "Time: " + new Date().toLocaleString());
+
+  await typeLine(output, "⚠️ YOU ARE BEING WATCHED");
+  await typeLine(output, "ACCESS GRANTED ✔");
+}
+
+// COMMAND SYSTEM
+document.getElementById("userInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    handleCommand(this.value);
+    this.value = "";
+  }
+});
+
+function handleCommand(cmd) {
+  let output = document.getElementById("text");
+
+  output.innerText += "\n> " + cmd + "\n";
+
+  if(cmd === "help"){
+    output.innerText += "Commands: help, hack, clear, date\n";
+  }
+  else if(cmd === "hack"){
+    startHack();
+  }
+  else if(cmd === "clear"){
+    output.innerText = "";
+  }
+  else if(cmd === "date"){
+    output.innerText += new Date() + "\n";
+  }
+  else{
+    output.innerText += "Unknown command...\n";
+  }
+}
+</script>
+
+</body>
+</html>
